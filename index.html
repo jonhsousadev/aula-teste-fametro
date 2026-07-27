@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title></title>
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="css/mattropolis.css" id="theme" />
+    <link rel="stylesheet" href="plugin/highlight/zenburn.css" />
+	<link rel="stylesheet" href="css/layout.css" />
+	<link rel="stylesheet" href="plugin/customcontrols/style.css">
+
+
+
+    <script defer src="dist/fontawesome/all.min.js"></script>
+
+	<script type="text/javascript">
+		var forgetPop = true;
+		function onPopState(event) {
+			if(forgetPop){
+				forgetPop = false;
+			} else {
+				parent.postMessage(event.target.location.href, "app://obsidian.md");
+			}
+        }
+		window.onpopstate = onPopState;
+		window.onmessage = event => {
+			if(event.data == "reload"){
+				window.document.location.reload();
+			}
+			forgetPop = true;
+		}
+
+		function fitElements(){
+			const itemsToFit = document.getElementsByClassName('fitText');
+			for (const item in itemsToFit) {
+				if (Object.hasOwnProperty.call(itemsToFit, item)) {
+					var element = itemsToFit[item];
+					fitElement(element,1, 1000);
+					element.classList.remove('fitText');
+				}
+			}
+		}
+
+		function fitElement(element, start, end){
+
+			let size = (end + start) / 2;
+			element.style.fontSize = `${size}px`;
+
+			if(Math.abs(start - end) < 1){
+				while(element.scrollHeight > element.offsetHeight){
+					size--;
+					element.style.fontSize = `${size}px`;
+				}
+				return;
+			}
+
+			if(element.scrollHeight > element.offsetHeight){
+				fitElement(element, start, size);
+			} else {
+				fitElement(element, size, end);
+			}		
+		}
+
+
+		document.onreadystatechange = () => {
+			fitElements();
+			if (document.readyState === 'complete') {
+				if (window.location.href.indexOf("?export") != -1){
+					parent.postMessage(event.target.location.href, "app://obsidian.md");
+				}
+				if (window.location.href.indexOf("print-pdf") != -1){
+					let stateCheck = setInterval(() => {
+						clearInterval(stateCheck);
+						window.print();
+					}, 250);
+				}
+			}
+	};
+
+
+        </script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  
+
+.reveal .slides section {
+
+padding: 0 !important;
+
+background-color: #020617 !important;
+
+}
+
+  
+
+.slide-content {
+
+width: 100%;
+
+height: 100%;
+
+padding: 40px 60px !important;
+
+box-sizing: border-box !important;
+
+display: flex !important;
+
+flex-direction: column !important;
+
+justify-content: flex-start !important;
+
+align-items: flex-start !important;
+
+text-align: left !important;
+
+position: relative;
+
+overflow-y: auto;
+
+scrollbar-width: thin;
+
+scrollbar-color: #22c55e #0f172a;
+
+}
+
+  
+
+.reveal h1 {
+
+font-family: 'Urbanist', sans-serif !important;
+
+font-weight: 800 !important;
+
+text-transform: uppercase !important;
+
+color: #ffffff !important;
+
+line-height: 1.1 !important;
+
+}
+
+  
+
+.reveal h2 {
+
+font-family: 'Urbanist', sans-serif !important;
+
+font-weight: 800 !important;
+
+text-transform: uppercase !important;
+
+color: #ffffff !important;
+
+border-left: 10px solid #22c55e;
+
+padding-left: 30px !important;
+
+margin-bottom: 12px !important;
+
+font-size: 42px !important;
+
+}
+
+  
+
+.reveal h3 {
+
+font-family: 'Urbanist', sans-serif !important;
+
+font-weight: 700 !important;
+
+color: #f97316 !important;
+
+font-size: 28px !important;
+
+margin-bottom: 10px !important;
+
+}
+
+  
+
+.reveal p, .reveal li {
+
+font-family: 'Urbanist', sans-serif !important;
+
+color: #94a3b8 !important;
+
+font-size: 20px !important;
+
+line-height: 1.4 !important;
+
+}
+
+  
+
+.reveal ul {
+
+list-style: none !important;
+
+padding-left: 0 !important;
+
+}
+
+  
+
+.reveal ul li::before {
+
+content: '▸ ' !important;
+
+color: #22c55e !important;
+
+font-weight: bold !important;
+
+}
+
+  
+
+.reveal table {
+
+width: 100%;
+
+border-collapse: collapse;
+
+font-family: 'Urbanist', sans-serif !important;
+
+font-size: 18px !important;
+
+}
+
+  
+
+.reveal table th {
+
+background: #0f172a !important;
+
+color: #22c55e !important;
+
+font-family: 'Urbanist', sans-serif !important;
+
+font-weight: 700 !important;
+
+text-transform: uppercase;
+
+padding: 10px 14px !important;
+
+border-bottom: 2px solid #22c55e !important;
+
+text-align: left !important;
+
+}
+
+  
+
+.reveal table td {
+
+padding: 8px 14px !important;
+
+border-bottom: 1px solid #1e293b !important;
+
+color: #94a3b8 !important;
+
+}
+
+  
+
+.green { color: #22c55e !important; }
+
+.orange { color: #f97316 !important; }
+
+.mono { font-family: 'JetBrains Mono', monospace !important; text-transform: uppercase; letter-spacing: 3px; }
+
+.divider { width: 100%; height: 1px; background: #1e293b; margin: 15px 0; }
+
+  
+
+.reveal pre {
+
+width: 100%;
+
+font-size: 12px !important;
+
+background: #0f172a !important;
+
+border: 1px solid #1e293b !important;
+
+border-radius: 10px;
+
+padding: 14px !important;
+
+box-shadow: none;
+
+}
+
+  
+
+.reveal code {
+
+color: #94a3b8;
+
+font-family: 'JetBrains Mono', monospace !important;
+
+}
+
+  
+
+.slide-content::after {
+
+content: '';
+
+position: absolute;
+
+bottom: 30px;
+
+left: 60px;
+
+width: 100px;
+
+height: 6px;
+
+background: linear-gradient(90deg, #22c55e, #f97316);
+
+}
+
+  
+
+.file-ref {
+
+font-family: 'JetBrains Mono', monospace !important;
+
+font-size: 14px !important;
+
+color: #22c55e !important;
+
+background: #1e293b !important;
+
+padding: 3px 10px !important;
+
+border-radius: 6px !important;
+
+display: inline-block !important;
+
+margin-top: 5px !important;
+
+}
+
+  
+
+.reveal .fragment {
+
+opacity: 0;
+
+transition: all 0.5s ease;
+
+}
+
+  
+
+.reveal .fragment.visible {
+
+opacity: 1;
+
+}
+
+  
+
+.reveal .fragment.fade-up {
+
+transform: translateY(20px);
+
+}
+
+  
+
+.reveal .fragment.visible.fade-up {
+
+transform: translateY(0);
+
+}
+
+</style>
+
+  
+
+<div class="slide-content" style="align-items: center !important; text-align: center !important; justify-content: center !important;">
+
+<div class="mono green" style="font-size: 20px; margin-bottom: 20px;">AULA 01: INTRODUÇÃO</div>
+
+<h1 style="font-size: 65px !important;">FRONTEND <span class="green">vs.</span> BACKEND</h1>
+
+<div style="height: 2px; width: 100px; background: linear-gradient(90deg, #22c55e, #f97316); margin: 40px 0;"></div>
+
+<div class="mono" style="font-size: 14px; color: #475569;">Entendendo os Dois Lados de uma Aplicação Corporativa</div>
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="slide-content">
+
+<h2>Contexto e <span>Objetivos</span></h2>
+
+<p style="margin-bottom: 30px;">O que vamos ver hoje?</p>
+
+<ul>
+
+<li class="fragment fade-up"><strong style="color: #22c55e;">01</strong>&nbsp;&nbsp;A Interface e a Experiência do Usuário (<strong style="color: #fff;">Frontend</strong>)</li>
+
+<li class="fragment fade-up"><strong style="color: #22c55e;">02</strong>&nbsp;&nbsp;A Lógica de Negócios e Dados (<strong style="color: #fff;">Backend</strong>)</li>
+
+<li class="fragment fade-up"><strong style="color: #22c55e;">03</strong>&nbsp;&nbsp;Como essas duas partes se conectam?</li>
+
+<li class="fragment fade-up"><strong style="color: #22c55e;">04</strong>&nbsp;&nbsp;Exercício Prático de Pesquisa</li>
+
+</ul>
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="slide-content">
+
+<h2>O que é <span>Frontend</span>?</h2>
+
+<p style="margin-bottom: 30px;">O lado do cliente.</p>
+
+<ul>
+
+<li class="fragment fade-up">É a <strong style="color: #fff;">interface visual e interativa</strong> com a qual o usuário interage.</li>
+
+<li class="fragment fade-up">Rodado no <strong style="color: #fff;">navegador web</strong> (Client-side).</li>
+
+</ul>
+
+<div class="divider fragment fade-up"></div>
+
+<h3 class="fragment fade-up">Foco principal</h3>
+
+<ul>
+
+<li class="fragment fade-up">Experiência do Usuário (UX) e Design (UI)</li>
+
+<li class="fragment fade-up">Responsividade e Acessibilidade</li>
+
+</ul>
+
+<div class="divider fragment fade-up"></div>
+
+<p class="fragment fade-up"><strong style="color: #f97316;">Tecnologias:</strong> HTML, CSS, JavaScript</p>
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="slide-content">
+
+<h2>A Metáfora do <span>Leão</span></h2>
+
+<p style="margin-bottom: 12px;">Frontend é isso...</p>
+
+  
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg" alt="Frente do Leão" style="width: 100%; max-height: 350px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+
+  
+
+<ul>
+
+<li class="fragment fade-up"><strong style="color: #fff;">O que o cliente vê:</strong> Bonito, imponente, elegante.</li>
+
+<li class="fragment fade-up"><strong style="color: #fff;">Tudo visível:</strong> Telas, botões, animações, cores.</li>
+
+</ul>
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="slide-content">
+
+<h2>A Metáfora do <span>Leão</span></h2>
+
+<p style="margin-bottom: 12px;">Já o Backend...</p>
+
+  
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Panthera_leo_male_tail.jpg/800px-Panthera_leo_male_tail.jpg" alt="Atrás do Leão" style="width: 100%; max-height: 350px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+
+  
+
+<ul>
+
+<li class="fragment fade-up"><strong style="color: #fff;">Nos bastidores:</strong> O "motor", a lógica bruta.</li>
+
+<li class="fragment fade-up"><strong style="color: #fff;">Sem isso:</strong> A aplicação não funciona!</li>
+
+</ul>
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="slide-content">
+
+<h2>O que é <span>Backend</span>?</h2>
+
+<p style="margin-bottom: 30px;">O lado do servidor.</p>
+
+<ul>
+
+<li class="fragment fade-up"><strong style="color: #fff;">Lógica de Negócios:</strong> Regras, cálculos, pagamentos.</li>
+
+<li class="fragment fade-up"><strong style="color: #fff;">Banco de Dados:</strong> Armazenamento e persistência.</li>
+
+<li class="fragment fade-up"><strong style="color: #fff;">Segurança:</strong> Criptografia, tokens (JWT).</li>
+
+<li class="fragment fade-up"><strong style="color: #fff;">APIs:</strong> Comunicação entre sistemas.</li>
+
+</ul>
+
+<div class="divider fragment fade-up"></div>
+
+<p class="fragment fade-up"><strong style="color: #f97316;">Linguagens:</strong> Node.js, Java, C#, Python, PHP</p>
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="slide-content">
+
+<h2>Como <span>Conversam</span>?</h2>
+
+  
+
+<pre><code>FRONTEND ---[Requisição HTTP]--> BACKEND
+
+FRONTEND <--[Resposta JSON]---- BACKEND</code></pre>
+
+  
+
+<div class="divider"></div>
+
+  
+
+<ol style="list-style: none; padding: 0;">
+
+<li class="fragment fade-up" style="margin-bottom: 8px;"><strong style="color: #22c55e;">01</strong>&nbsp;&nbsp;Usuário clica em "Login".</li>
+
+<li class="fragment fade-up" style="margin-bottom: 8px;"><strong style="color: #22c55e;">02</strong>&nbsp;&nbsp;Frontend envia requisição <code>POST</code>.</li>
+
+<li class="fragment fade-up" style="margin-bottom: 8px;"><strong style="color: #22c55e;">03</strong>&nbsp;&nbsp;Backend valida e retorna token.</li>
+
+<li class="fragment fade-up"><strong style="color: #22c55e;">04</strong>&nbsp;&nbsp;Frontend redireciona o usuário.</li>
+
+</ol>
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="slide-content" style="align-items: center !important; text-align: center !important; justify-content: center !important;">
+
+<h2 style="border-left: none !important; padding-left: 0 !important;">Dúvidas ou <span>Perguntas</span>?</h2>
+
+<p style="max-width: 700px; margin: 30px auto; font-size: 22px !important;">Sinta-se à vontade para perguntar!</p>
+
+<div class="divider" style="width: 200px; margin: 30px auto;"></div>
+
+<p><strong style="color: #fff;">E-mail:</strong> <code>prof.jonhsousa@unifametro.edu.br</code></p>
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="slide-content">
+
+<h2>Exercício <span>Prático</span></h2>
+
+  
+
+<p class="fragment fade-up">Mapeamento do Ecossistema JavaScript</p>
+
+  
+
+<div class="divider fragment fade-up"></div>
+
+  
+
+<ol style="list-style: none; padding: 0; margin-top: 20px;">
+
+<li class="fragment fade-up" style="margin-bottom: 8px;"><strong style="color: #f97316;">01</strong>&nbsp;&nbsp;Pesquise frameworks <strong style="color: #fff;">frontend</strong> (React, Vue, Angular).</li>
+
+<li class="fragment fade-up" style="margin-bottom: 8px;"><strong style="color: #f97316;">02</strong>&nbsp;&nbsp;Pesquise frameworks <strong style="color: #fff;">backend</strong> (Express, NestJS, Fastify).</li>
+
+<li class="fragment fade-up"><strong style="color: #f97316;">03</strong>&nbsp;&nbsp;Crie uma tabela comparativa com prós/contras.</li>
+
+</ol>
+
+  
+
+<div class="divider fragment fade-up"></div>
+
+<p class="fragment fade-up"><strong style="color: #22c55e;">Entrega:</strong> Próxima aula.</p>
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="slide-content" style="align-items: center !important; text-align: center !important; justify-content: center !important;">
+
+<div class="fragment fade-up" style="max-width: 900px;">
+
+<h2 style="border-left: none !important; padding-left: 0 !important; font-size: 56px !important; color: #f97316 !important; font-style: italic; line-height: 1.4 !important;">
+
+"Toda grande jornada começa<br></br>com o primeiro passo."
+
+</h2>
+
+<p class="mono" style="font-size: 14px; color: #475569; margin-top: 15px;">— Provérbio</p>
+
+</div>
+
+<div class="fragment fade-up" style="margin-top: 50px;">
+
+<p style="font-size: 28px !important; color: #94a3b8 !important; margin-bottom: 20px;">
+
+E <strong style="color: #22c55e;">esse</strong> foi o nosso.
+
+</p>
+
+<h1 style="font-size: 40px !important; letter-spacing: 5px;">MUITO <span class="green">OBRIGADO</span>!</h1>
+
+</div>
+
+</div>
+</div></script></section></div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/zoom/zoom.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/math/math.js"></script>
+	<script src="plugin/mermaid/mermaid.js"></script>
+	<script src="plugin/chart/chart.min.js"></script>
+	<script src="plugin/chart/plugin.js"></script>
+	<script src="plugin/customcontrols/plugin.js"></script>
+
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+	  function isLight(color) {
+		let hex = color.replace('#', '');
+
+		// convert #fff => #ffffff
+		if(hex.length == 3){
+			hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+		}
+
+		const c_r = parseInt(hex.substr(0, 2), 16);
+		const c_g = parseInt(hex.substr(2, 2), 16);
+		const c_b = parseInt(hex.substr(4, 2), 16);
+		const brightness = ((c_r * 299) + (c_g * 587) + (c_b * 114)) / 1000;
+		return brightness > 155;
+	}
+
+	var bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+	var isLight = isLight(bgColor);
+
+	if(isLight){
+		document.body.classList.add('has-light-background');
+	} else {
+		document.body.classList.add('has-dark-background');
+	}
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath.MathJax3,
+		  RevealMermaid,
+		  RevealChart,
+		  RevealCustomControls,
+        ],
+
+
+    	allottedTime: 120 * 1000,
+
+		mathjax3: {
+			mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',
+		},
+		markdown: {
+		  gfm: true,
+		  mangle: true,
+		  pedantic: false,
+		  smartLists: false,
+		  smartypants: false,
+		},
+
+		mermaid: {
+			theme: isLight ? 'default' : 'dark',
+		},
+
+		customcontrols: {
+			controls: [
+			]
+		},
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {"width":960,"height":700,"margin":0.04,"controls":true,"progress":true,"slideNumber":true,"transition":"slide","transitionSpeed":"default"}, queryOptions);
+    </script>
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+  </body>
+
+  <!-- created with Advanced Slides -->
+</html>
